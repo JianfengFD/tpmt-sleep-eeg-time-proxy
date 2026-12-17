@@ -1,72 +1,27 @@
-# TpMT sleep EEG time proxy
+# TpMT: estimating waking-equivalent time from EEG
 
-Reproducible, exploratory mappings from sleep EEG to phenomenological-time
-and stage-weighted dream-duration proxies, inspired by TpMT. This is a
-research illustration, **not a validation of TpMT, a measurement of actual
-experienced time, or a clinical tool**.
+**Current analysis (V20 V10).** Use these results for **Figure 4 and Supplementary Figure S2**. The [original Zhang/Kumral analysis](https://github.com/JianfengFD/tpmt-sleep-eeg-time-proxy_old) is archived separately. The two versions use different models. Do not substitute the earlier predictions for these estimates.
 
-The physical proxy combines multiscale self-similarity with a small
-short-lag adjacent-repetition correction. Its calibration uses Zhang and
-Kumral EEG. A global endpoint-fixed monotone shell is then calibrated using
-Kumral training dream-report duration estimates; GSSC supplies predicted sleep
-stages. The primary analysis uses literature-derived stage weights, not a
-REM-only gate. Historical REM-only results are retained separately.
+## Check the results without downloading raw EEG
 
-## Quick start: redraw without downloading raw EEG or neural weights
+- [33 recording totals](Kumral_v2_records.csv) · [27,750 five-second windows](Kumral_v2_windows.csv) · [Column definitions, provenance and CC BY 4.0 attribution](Kumral_v2_README.md)
+- Run `python3 Kumral_v2_export.py --check` from this directory. The check uses the standard library. Recording 035 has 6,725 usable seconds. Summing the calibrated rate gives **32.69 waking-equivalent minutes**, or 22.37 minutes with additional stage weighting. Neither is a measured dream duration.
+- The classifier distinguished alert waking and deep propofol sedation with 94.1% balanced accuracy across 32 held-out participants. This is not duration accuracy. The sleep calibration uses 18 reports and was evaluated on 15 other recordings.
 
-Download this repository using GitHub's **Code > Download ZIP**, extract it,
-and open a terminal in the extracted directory. Python 3.12 is recommended.
-On macOS/Linux:
+## Use the fitted model or rebuild the study
 
-```bash
-python3.12 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r code/requirements_figures.txt
-python code/plot_kumral_test_sample_figures.py --redraw-only --ids 35 \
-  --figure-dir reproduced/figures
+Download the repository and extract [the reproduction kit](TpMT_EEG_v2_reproduction.zip) **in the repository root**. The archive adds `tphen_v2/`, `comparison/` and `fetch_kumral_inputs.py` to the root. The archive includes its own detailed guide, fitted coefficients, evaluation tables, data sources and checksums. It adds no raw EEG, individual anesthesia records or rendered figures.
+
+```sh
+unzip TpMT_EEG_v2_reproduction.zip
+shasum -a 256 -c SHA256SUMS.txt
+python3.12 -m venv .venv-v2
+source .venv-v2/bin/activate
+python -m pip install -r tphen_v2/requirements.txt
+python -m unittest tphen_v2.ordinal.test_readout tphen_v2.ordinal.tononi.test_run
+python -m tphen_v2.ordinal.predict_sleep my_record.edf --out new_sleep
 ```
 
-The output is a PNG/PDF pair for `Sub-006_task_sleep-awak003.edf` (analysis
-ID 035; Kumral DREAM Set 19, Case ID 18). Omit `--ids 35` to redraw all 15
-retained test examples. On Windows, activate with `.venv\Scripts\Activate.ps1`
-in PowerShell; the commands in the full guide use macOS/Linux shell syntax.
+For a full rebuild only, run `python fetch_kumral_inputs.py` after extracting the kit. It restores three previously published CSV inputs from the pinned historical commit and checks their SHA-256 hashes. Scoring a new EDF or checking the two tables above does not need this download.
 
-## What is included?
-
-| Directory | Contents |
-|---|---|
-| `code/` | Physical-proxy inference/calibration, global-shell fitting, GSSC adapter, plotting and verification programs |
-| `data/core/` | Frozen feature grid, portable model coefficients, split assignments, stage predictions, six-LLM estimates and result tables |
-| `data/test_samples/` | Per-epoch trajectories and compact one-second EEG summaries for redraw |
-| `evidence/` | Textual numerical verification notes |
-
-Large raw EDF/ZIP files, GSSC neural weights, and proprietary LLMs are **not
-included**. Figure files are also deliberately excluded from the public
-repository; the supplied plotting programs generate them locally. The EEG
-display uses within-second summaries of the unfiltered
-signal, not a lossless copy of raw EEG. The six-LLM durations are frozen,
-subjective screenplay-length estimates, not experimentally observed dream
-durations; no LLM API key is needed to replay this analysis.
-
-## Reproduce or extend
-
-- [REPRODUCIBILITY.md](REPRODUCIBILITY.md): installation and commands for
-  verification, physical-proxy prediction/refitting, stage inference, shell
-  refitting, correlations and figures.
-- [DATA_AND_MODELS.md](DATA_AND_MODELS.md): official data/model downloads,
-  versions, checksums, storage requirements and provenance.
-- [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md): licenses and citations.
-
-The published lightweight workflow is reproducible **from its frozen feature
-grid**. It also provides single-EDF physical-proxy inference and raw Kumral
-GSSC inference; it does not claim to automate reconstruction of the complete
-historical feature-grid curation or to reproduce fresh LLM judgments exactly.
-
-## License and attribution
-
-Project-authored code is offered under the [MIT License](LICENSE).
-Third-party data and their derivatives retain CC BY 4.0 attribution;
-GSSC remains AGPL-3.0 and is obtained separately. MIT does not replace those
-licenses. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) before reuse or
-redistribution. Cite the original data and model authors as well as this
-repository and the associated TpMT manuscript when using this work.
+See `tphen_v2/QUICKSTART.md` for input formats, `tphen_v2/REPRODUCE.md` for training and `tphen_v2/DATA_CARD.md` for data-use conditions. The scripts retain their historical output names: `FigureS2.png` corresponds to Figure 4, and `FigureS3.png` to Supplementary Figure S2. Source terms: [Kumral attribution and data license](Kumral_v2_README.md), `tphen_v2/DATA_CARD.md` and the original [third-party notices](https://github.com/JianfengFD/tpmt-sleep-eeg-time-proxy_old/blob/main/THIRD_PARTY_NOTICES.md). The MIT license applies to project code only. Research use only; the method does not establish the presence or absence of consciousness.
