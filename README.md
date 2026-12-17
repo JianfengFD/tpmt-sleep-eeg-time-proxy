@@ -1,6 +1,6 @@
 # TpMT: estimating waking-equivalent time from EEG
 
-**Current analysis (V20 V10).** Use these results for **Figure 4 and Supplementary Figure S2**. The [original Zhang/Kumral analysis](https://github.com/JianfengFD/tpmt-sleep-eeg-time-proxy_old) is archived separately. The two versions use different models. Do not substitute the earlier predictions for these estimates.
+Can a sleep recording be expressed in minutes of alert wakefulness? This study maps five-second EEG windows to a continuous rate and sums those contributions over each recording. See [data and models](DATA_AND_MODELS.md), [reproduction steps](REPRODUCIBILITY.md) and [source credits](THIRD_PARTY_NOTICES.md).
 
 ## Check the results without downloading raw EEG
 
@@ -22,6 +22,6 @@ python -m unittest tphen_v2.ordinal.test_readout tphen_v2.ordinal.tononi.test_ru
 python -m tphen_v2.ordinal.predict_sleep my_record.edf --out new_sleep
 ```
 
-For a full rebuild only, run `python fetch_kumral_inputs.py` after extracting the kit. It restores three previously published CSV inputs from the pinned historical commit and checks their SHA-256 hashes. Scoring a new EDF or checking the two tables above does not need this download.
+For a full rebuild only, run `python fetch_kumral_inputs.py` after extracting the kit. It downloads three reference tables and verifies their SHA-256 hashes. Scoring a new EDF or checking the two tables above does not need this download.
 
-See `tphen_v2/QUICKSTART.md` for input formats, `tphen_v2/REPRODUCE.md` for training and `tphen_v2/DATA_CARD.md` for data-use conditions. The scripts retain their historical output names: `FigureS2.png` corresponds to Figure 4, and `FigureS3.png` to Supplementary Figure S2. Source terms: [Kumral attribution and data license](Kumral_v2_README.md), `tphen_v2/DATA_CARD.md` and the original [third-party notices](https://github.com/JianfengFD/tpmt-sleep-eeg-time-proxy_old/blob/main/THIRD_PARTY_NOTICES.md). The MIT license applies to project code only. Research use only; the method does not establish the presence or absence of consciousness.
+See `tphen_v2/QUICKSTART.md` for input formats, `tphen_v2/REPRODUCE.md` for training and `tphen_v2/DATA_CARD.md` for data-use conditions. The MIT license applies to project code only. Research use only; the method does not establish the presence or absence of consciousness.

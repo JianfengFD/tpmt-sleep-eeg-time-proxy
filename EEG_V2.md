@@ -1,5 +1,7 @@
-# EEG v2: reproduction guide
+# EEG estimates of phenomenological time
 
-[Current analysis and quick start](README.md) · [Recording totals](Kumral_v2_records.csv) · [Five-second windows](Kumral_v2_windows.csv) · [Definitions and attribution](Kumral_v2_README.md)
+[Study overview](README.md) · [Data and models](DATA_AND_MODELS.md) · [Reproduction instructions](REPRODUCIBILITY.md)
 
-Extract [the reproduction kit](TpMT_EEG_v2_reproduction.zip) at the repository root. The archive contains the detailed guide, equations, tests, and evaluation tables. To check the public estimates without the kit, run `python3 Kumral_v2_export.py --check`.
+See [recording 035 and the other 32 totals](Kumral_v2_records.csv) and [five-second trajectories](Kumral_v2_windows.csv). Column definitions, quality control and attribution are in the [Kumral data dictionary](Kumral_v2_README.md).
+
+The 94.1% balanced accuracy describes state classification, not timing accuracy. The estimates are research proxies and cannot establish consciousness or the absence of experience.
